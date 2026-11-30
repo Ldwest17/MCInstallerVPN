@@ -1,0 +1,30 @@
+name: MCInstaller
+options:
+  bundleIdPrefix: com.mcinstaller
+targets:
+  MCInstaller:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - Sources/App
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mcinstaller.app
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: "Connects to local VPN loopback to install Minecraft."
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+    dependencies:
+      - target: TunnelExtension
+
+  TunnelExtension:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - Sources/Tunnel
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mcinstaller.app.tunnel
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.networkextension.packet-tunnel
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).PacketTunnelProvider
