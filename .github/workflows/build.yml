@@ -10,6 +10,10 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Organize Source Files
+        run: |
+          mkdir -p Sources/Tunnel
+          find . -name "*PacketTunnelProvider*" -exec mv {} Sources/Tunnel/PacketTunnelProvider.swift \; 2>/dev/null || true
       - name: Install XcodeGen
         run: brew install xcodegen
       - name: Generate Xcode Project
