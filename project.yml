@@ -14,19 +14,3 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_NSLocalNetworkUsageDescription: "Connects to local VPN loopback to install Minecraft."
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
-    dependencies:
-      - target: TunnelExtension
-
-  TunnelExtension:
-    type: app-extension
-    platform: iOS
-    deploymentTarget: "16.0"
-    sources:
-      - Sources/Tunnel
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.mcinstaller.app.tunnel
-        GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_NSExtension:
-          NSExtensionPointIdentifier: com.apple.networkextension.packet-tunnel
-          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).PacketTunnelProvider
