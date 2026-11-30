@@ -7,7 +7,7 @@ targets:
     platform: iOS
     deploymentTarget: "16.0"
     sources:
-      - path: Sources/App/ContentView.swift
+      - Sources/App
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.mcinstaller.app
@@ -21,11 +21,7 @@ targets:
     platform: iOS
     deploymentTarget: "16.0"
     sources:
-      - path: Sources/App/Sources/Tunnel/PacketTunnelProvider
-        type: file
-        buildPhase:
-          sources:
-            compilerFlags: ["-x", "swift"]
+      - Sources/Tunnel
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.mcinstaller.app.tunnel
